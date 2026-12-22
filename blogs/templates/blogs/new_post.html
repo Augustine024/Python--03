@@ -1,0 +1,12 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}New post · Blog{% endblock %}
+
+{% block content %}
+  <h1>New post</h1>
+  <form action="{% url 'blogs:new_post' %}" method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit">Publish</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Edit post · Blog{% endblock %}
+
+{% block content %}
+  <h1>Edit post</h1>
+  <p>You are editing “{{ post.title }}”.</p>
+  <form action="{% url 'blogs:edit_post' post.id %}" method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit">Save changes</button>
+  </form>
+  <p><a href="{% url 'blogs:home' %}">Cancel</a></p>
+{% endblock %}

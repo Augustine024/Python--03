@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Blog{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    nav { display: flex; gap: 1rem; margin-bottom: 2rem; }
+    .post { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .meta { color: #666; font-size: .9rem; }
+    form div { margin-bottom: .8rem; }
+    input, textarea { width: 100%; padding: .4rem; }
+    button { padding: .5rem 1rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'blogs:home' %}">Home</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'blogs:new_post' %}">New post</a>
+      <span>{{ user.username }}</span>
+      <form action="{% url 'accounts:logout' %}" method="post" style="display:inline">
+        {% csrf_token %}
+        <button type="submit">Log out</button>
+      </form>
+    {% else %}
+      <a href="{% url 'accounts:login' %}">Log in</a>
+      <a href="{% url 'accounts:register' %}">Register</a>
+    {% endif %}
+  </nav>
+
+  {% if messages %}
+    <ul>
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>

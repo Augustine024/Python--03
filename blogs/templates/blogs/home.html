@@ -1,0 +1,21 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}All posts · Blog{% endblock %}
+
+{% block content %}
+  <h1>All posts</h1>
+  <p>{{ posts|length }} post{{ posts|length|pluralize }} · oldest first</p>
+
+  {% for post in posts %}
+    <article class="post">
+      <p class="meta">{{ post.date_added|date:"Y-m-d H:i:s" }} · by {{ post.owner.username }}</p>
+      <h2>{{ post.title }}</h2>
+      <p>{{ post.text|linebreaksbr }}</p>
+      {% if user.is_authenticated and post.owner == user %}
+        <a href="{% url 'blogs:edit_post' post.id %}">Edit post</a>
+      {% endif %}
+    </article>
+  {% empty %}
+    <p>No posts yet.</p>
+  {% endfor %}
+{% endblock %}
