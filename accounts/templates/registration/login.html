@@ -1,0 +1,14 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Log in · Blog{% endblock %}
+
+{% block content %}
+  <h1>Log in</h1>
+  <form action="{% url 'accounts:login' %}" method="post">
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {{ form.as_div }}
+    <button type="submit">Log in</button>
+  </form>
+  <p>No account? <a href="{% url 'accounts:register' %}">Register</a>.</p>
+{% endblock %}
