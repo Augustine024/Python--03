@@ -173,7 +173,7 @@ python manage.py test blogs accounts -v 2
 
 ## AI 使用说明
 
-本项目使用 DeepSeek Harness 中的 AI 编程助手辅助完成实现与文档。Python 文件由本人完成初版后，使用 AI 工具辅助进行报错定位、修改与代码解释；base、home、new_post、edit_post、login、register 等 HTML 模板和页面样式由 AI 辅助生成。AI 还辅助将本地实验仓库推送至 GitHub，并协助整理 README 与实验报告文字。本人负责提出需求、运行验证、审阅并确认最终版本，对最终提交内容负责。
+本项目使用 DeepSeek Harness 中的 AI 编程助手辅助完成实现与文档。Python 文件由本人完成初版后，使用 AI 工具辅助进行报错定位、修改与代码解释；base、home、new_post、edit_post、login、register 等 HTML 模板和页面样式由 AI 辅助生成。AI 还辅助将本地实验仓库推送至 GitHub，并协助整理 README。本人负责提出需求、运行验证、审阅并确认最终版本，对最终提交内容负责。
 
 ---
 
